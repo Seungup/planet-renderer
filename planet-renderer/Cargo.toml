@@ -1,0 +1,36 @@
+[package]
+name = "planet-renderer"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+wgpu = { version = "28.0", features = ["webgpu", "fragile-send-sync-non-atomic-wasm"] }
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+web-sys = { version = "0.3", features = [
+    "Window",
+    "Document",
+    "HtmlCanvasElement",
+    "OffscreenCanvas",
+    "GpuCanvasContext",
+    "Navigator",
+    "Gpu",
+    "console",
+] }
+js-sys = "0.3"
+geojson = "0.24"
+glam = "0.29"
+lyon = "1.0"
+log = "0.4"
+console_log = "1.0"
+console_error_panic_hook = "0.1"
+bytemuck = { version = "1.25.0", features = ["derive"] }
+serde = { version = "1.0.228", features = ["derive"] }
+serde-wasm-bindgen = "0.6.5"
+
+[profile.release]
+opt-level = "s"
+lto = true
